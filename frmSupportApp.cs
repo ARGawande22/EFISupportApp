@@ -85,6 +85,7 @@ namespace EFISupportApp
             }
 
             var ds = new ReadPayBillPDF().ExtractFromPdf(txtPath.Text);
+            var ds1 = new ReadPayBillPDFv1().ExtractFromPdf(txtPath.Text);
         }
 
         private void btnNPS14_Click(object sender, EventArgs e)
