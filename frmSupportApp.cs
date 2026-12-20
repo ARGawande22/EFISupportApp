@@ -193,12 +193,14 @@ namespace EFISupportApp
 
         private void btnLPC_Click(object sender, EventArgs e)
         {
-            var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf" };
+            //var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf" };
+            var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf", "D:\\LPCPdfs\\LPC4.pdf", "D:\\LPCPdfs\\LPC5.pdf", "D:\\LPCPdfs\\LPC6.pdf", "D:\\LPCPdfs\\LPC7.pdf" };
 
             DataSet ds = ReadLPCPdf.ParseToDataSet(files);
             DataSet ds1 = ReadLPCPdf_v1.ParseToDataSet(files);
             DataSet ds2 = ReadLPCPdf_v2.ParseToDataSet(files);
             DataSet ds3 = ReadLPCPdf_v3.ParseToDataSet(files);
+            DataSet ds4 = ReadLPCPdf_v4.ParseToDataSet(files);
 
             //DataSet ds3 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf");                       // single
             //DataSet ds4 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf", "LPC2.pdf", "LPC3.pdf"); // multiple
