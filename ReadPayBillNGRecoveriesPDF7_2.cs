@@ -130,7 +130,7 @@ namespace EFISupportApp
 
         // "1,00,19", "1,02,05", "9,29,73" -> an amount whose last group is short
         private static readonly Regex IncompleteAmount =
-            new Regex(@"^\d{1,3}(?:,\d{2})*,\d{1,2}$", RegexOptions.Compiled);
+                new Regex(@"^\d{1,3}(?:,\d{2})*,\d{0,2}$", RegexOptions.Compiled);
         // the continuation: "7", "1", "2", or even ",197"
         private static readonly Regex NumericChunk =
                 new Regex(@"^,?\d{1,3}$", RegexOptions.Compiled);

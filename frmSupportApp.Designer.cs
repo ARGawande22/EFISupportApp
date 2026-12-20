@@ -36,6 +36,7 @@
             txtDecrypt = new TextBox();
             grpReadPDF = new GroupBox();
             pnlFooter = new Panel();
+            btnPayDraw = new Button();
             btnSystemId = new Button();
             btnITReport = new Button();
             btnBackStatement = new Button();
@@ -50,7 +51,7 @@
             txtPath = new TextBox();
             btnCancel = new Button();
             groupBox1 = new GroupBox();
-            btnPayDraw = new Button();
+            btnLPC = new Button();
             grpReadPDF.SuspendLayout();
             pnlFooter.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -126,6 +127,7 @@
             // pnlFooter
             // 
             pnlFooter.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlFooter.Controls.Add(btnLPC);
             pnlFooter.Controls.Add(btnPayDraw);
             pnlFooter.Controls.Add(btnSystemId);
             pnlFooter.Controls.Add(btnITReport);
@@ -140,12 +142,25 @@
             pnlFooter.Size = new Size(759, 76);
             pnlFooter.TabIndex = 78;
             // 
+            // btnPayDraw
+            // 
+            btnPayDraw.BackColor = Color.WhiteSmoke;
+            btnPayDraw.ForeColor = SystemColors.ActiveCaptionText;
+            btnPayDraw.ImageAlign = ContentAlignment.MiddleLeft;
+            btnPayDraw.Location = new Point(338, 41);
+            btnPayDraw.Name = "btnPayDraw";
+            btnPayDraw.Size = new Size(96, 30);
+            btnPayDraw.TabIndex = 20;
+            btnPayDraw.Text = "PayDraw";
+            btnPayDraw.UseVisualStyleBackColor = false;
+            btnPayDraw.Click += btnPayDraw_Click;
+            // 
             // btnSystemId
             // 
             btnSystemId.BackColor = Color.WhiteSmoke;
             btnSystemId.ForeColor = SystemColors.ActiveCaptionText;
             btnSystemId.ImageAlign = ContentAlignment.MiddleLeft;
-            btnSystemId.Location = new Point(277, 41);
+            btnSystemId.Location = new Point(236, 41);
             btnSystemId.Name = "btnSystemId";
             btnSystemId.Size = new Size(96, 30);
             btnSystemId.TabIndex = 19;
@@ -318,25 +333,25 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Encryption & Descryption";
             // 
-            // btnPayDraw
+            // btnLPC
             // 
-            btnPayDraw.BackColor = Color.WhiteSmoke;
-            btnPayDraw.ForeColor = SystemColors.ActiveCaptionText;
-            btnPayDraw.ImageAlign = ContentAlignment.MiddleLeft;
-            btnPayDraw.Location = new Point(379, 41);
-            btnPayDraw.Name = "btnPayDraw";
-            btnPayDraw.Size = new Size(96, 30);
-            btnPayDraw.TabIndex = 20;
-            btnPayDraw.Text = "PayDraw";
-            btnPayDraw.UseVisualStyleBackColor = false;
-            btnPayDraw.Click += btnPayDraw_Click;
+            btnLPC.BackColor = Color.WhiteSmoke;
+            btnLPC.ForeColor = SystemColors.ActiveCaptionText;
+            btnLPC.ImageAlign = ContentAlignment.MiddleLeft;
+            btnLPC.Location = new Point(440, 41);
+            btnLPC.Name = "btnLPC";
+            btnLPC.Size = new Size(96, 30);
+            btnLPC.TabIndex = 21;
+            btnLPC.Text = "Read LPC";
+            btnLPC.UseVisualStyleBackColor = false;
+            btnLPC.Click += btnLPC_Click;
             // 
             // frmSupportApp
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(800, 425);
+            ClientSize = new Size(800, 503);
             Controls.Add(groupBox1);
             Controls.Add(btnCancel);
             Controls.Add(grpReadPDF);
@@ -377,5 +392,6 @@
         private Button btnITReport;
         private Button btnSystemId;
         private Button btnPayDraw;
+        private Button btnLPC;
     }
 }

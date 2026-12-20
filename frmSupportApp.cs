@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -86,6 +87,7 @@ namespace EFISupportApp
 
             var ds = new ReadPayBillPDF().ExtractFromPdf(txtPath.Text);
             var ds1 = new ReadPayBillPDFv1().ExtractFromPdf(txtPath.Text);
+            var ds2 = new ReadPayBillPDFv2().ExtractFromPdf(txtPath.Text);
         }
 
         private void btnNPS14_Click(object sender, EventArgs e)
@@ -99,6 +101,7 @@ namespace EFISupportApp
             //DataSet ds = ReadPayBillNPS14PerScheduledPDF.ExtractFromPdf(txtPath.Text);
             DataSet ds1 = ReadPayBillNPS14PerScheduledPDFv1.ExtractFromPdf(txtPath.Text);
             DataSet ds2 = ReadPayBillNPS14PerScheduledPDFv2.ExtractFromPdf(txtPath.Text);
+            DataSet ds3 = ReadPayBillNPS14PerScheduledPDFv3.ExtractFromPdf(txtPath.Text);
         }
 
         private void btnNGRec_Click(object sender, EventArgs e)
@@ -188,6 +191,23 @@ namespace EFISupportApp
             this.Close();
         }
 
-       
+        private void btnLPC_Click(object sender, EventArgs e)
+        {
+            var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf" };
+
+            DataSet ds = ReadLPCPdf.ParseToDataSet(files);
+            DataSet ds1 = ReadLPCPdf_v1.ParseToDataSet(files);
+            DataSet ds2 = ReadLPCPdf_v2.ParseToDataSet(files);
+            DataSet ds3 = ReadLPCPdf_v3.ParseToDataSet(files);
+
+            //DataSet ds3 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf");                       // single
+            //DataSet ds4 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf", "LPC2.pdf", "LPC3.pdf"); // multiple
+            //DataSet ds5 = ReadLPCPdf_v2.ParseToDataSet(@"D:\LPCPdfs");                        // every *.pdf in a folder
+            //DataSet ds6 = ReadLPCPdf_v2.ParseToDataSet(stream, "upload.pdf");
+
+            DataTable master = ds.Tables["Master"]!;   // one row per LPC (existing DDO, current DDO, transfer date ...)
+            DataTable details = ds.Tables["Details"]!;  // one row per employee / month / component
+            DataTable bills = ds.Tables["Bills"]!;
+        }
     }
 }
