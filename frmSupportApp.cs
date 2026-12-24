@@ -195,12 +195,28 @@ namespace EFISupportApp
         {
             //var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf" };
             var files = new[] { "D:\\LPCPdfs\\LPC1.pdf", "D:\\LPCPdfs\\LPC2.pdf", "D:\\LPCPdfs\\LPC3.pdf", "D:\\LPCPdfs\\LPC4.pdf", "D:\\LPCPdfs\\LPC5.pdf", "D:\\LPCPdfs\\LPC6.pdf", "D:\\LPCPdfs\\LPC7.pdf" };
+            //var files = new[] { "C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPDSDM9102_LPC.pdf"
+            //                    ,"C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPMRRM7601_LPC.pdf"
+            //                    //,"C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPNSSM8904_LPC.pdf"
+            //                    //,"C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPRSDM8703_LPC.pdf"
+            //                    //,"C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPSPZF9201_LPC.pdf"
+            //                    //,"C:\\Users\\Aru\\AppData\\Local\\Temp\\4601000413\\TransferIn\\DGPTAMM8501_LPC.pdf" 
+            //                 };
+
+
 
             DataSet ds = ReadLPCPdf.ParseToDataSet(files);
-            DataSet ds1 = ReadLPCPdf_v1.ParseToDataSet(files);
-            DataSet ds2 = ReadLPCPdf_v2.ParseToDataSet(files);
-            DataSet ds3 = ReadLPCPdf_v3.ParseToDataSet(files);
-            DataSet ds4 = ReadLPCPdf_v4.ParseToDataSet(files);
+            //DataSet ds1 = ReadLPCPdf_v1.ParseToDataSet(files);
+            //DataSet ds2 = ReadLPCPdf_v2.ParseToDataSet(files);
+            //DataSet ds3 = ReadLPCPdf_v3.ParseToDataSet(files);
+            DataSet ds4 = ReadLPCPdf_v4.ParseToDataSet(files); // with NPS arrear
+            DataSet ds5 = ReadLPCPdf_v5.ParseToDataSet(files); // without NPS arrear
+
+
+            DataSet finalds = BuildLPCPdf.Build(ds5);
+            DataSet finalds1 = BuildLPCPdf_v1.Build(ds5);
+            DataSet finalds2 = BuildLPCPdf_v2.Build(ds4);
+            DataSet finalds3 = BuildLPCPdf_v3.Build(ds4);
 
             //DataSet ds3 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf");                       // single
             //DataSet ds4 = ReadLPCPdf_v2.ParseToDataSet("LPC1.pdf", "LPC2.pdf", "LPC3.pdf"); // multiple
